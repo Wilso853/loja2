@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "lucifer-e83b3"
+  },
+  "targets": {
+    "lucifer-e83b3": {
+      "hosting": {
+        "main": [
+          "lucifer-e83b3"
+        ],
+        "admin": [
+          "admin-lucifer-e83b3"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

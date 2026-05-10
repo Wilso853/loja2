@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Loja Digital</title>
+  <style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;background:#070b16;color:#f8fafc}.layout{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:#080d19;border-right:1px solid #1f2a44;padding:24px;position:sticky;top:0;height:100vh}
+.logo{font-size:28px;font-weight:900;margin-bottom:28px}.nav-title{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px}.nav-link{display:block;padding:12px 14px;border-radius:14px;color:#cbd5e1;margin-bottom:8px;cursor:pointer;transition:.2s;text-decoration:none}
+.nav-link:hover,.nav-link.active{background:#111827;color:#fff}.main{padding:24px}.topbar{min-height:72px;background:#0b1220;border:1px solid #1f2a44;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;margin-bottom:24px}
+.muted{color:#94a3b8;font-size:14px;line-height:1.6}.user-chip{display:flex;align-items:center;gap:10px;color:#e5e7eb;flex-wrap:wrap}.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;color:white;overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover}.btn{border:none;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{opacity:.92;transform:translateY(-1px)}.btn-dark{background:#1f2937;color:#e5e7eb;border:1px solid #334155}.btn-primary{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff}.btn-success{background:#14532d;color:#bbf7d0}.btn-danger{background:#7f1d1d;color:#fecaca}
+.hero{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(99,102,241,.14)),#111827;border:1px solid #243047;border-radius:26px;padding:32px;margin-bottom:24px}.hero h1{font-size:34px;margin-bottom:10px}.badge{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:#7dd3fc;font-size:12px;font-weight:800;margin-bottom:12px}.section-title{font-size:24px;margin:28px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:#111827;border:1px solid #243047;border-radius:22px;padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.card:hover{transform:translateY(-2px);border-color:#38bdf8}.card h3{font-size:20px;margin-bottom:8px}.card p{color:#94a3b8;font-size:14px;line-height:1.5}.card-action{margin-top:18px;color:#38bdf8;font-weight:800;font-size:14px}.empty-box{margin-top:24px;background:#0b1220;border:1px dashed #334155;border-radius:22px;padding:24px;color:#94a3b8}.product-price{font-size:20px;font-weight:900;color:#38bdf8;margin-top:12px}
+.form-group{margin-bottom:18px}label{display:block;margin-bottom:8px;color:#cbd5e1;font-size:14px}input,textarea,select{width:100%;padding:14px;border-radius:14px;border:1px solid #334155;background:#0b1220;color:white;outline:none}textarea{min-height:110px;resize:vertical}table{width:100%;border-collapse:collapse;background:#111827;border:1px solid #243047;border-radius:18px;overflow:hidden;margin-top:18px}th,td{text-align:left;padding:16px;border-bottom:1px solid #1f2937;color:#e5e7eb;vertical-align:middle}th{color:#94a3b8;font-size:13px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">Loja Digital</div>
+      <div class="nav-title">Menu</div>
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="index.html#todos">Produtos</a>
+      <a class="nav-link" href="minhas-compras.html">Minhas compras</a>
+      <div class="nav-title">Categorias</div>
+      <a class="nav-link" href="index.html#Filmes">Filmes</a>
+      <a class="nav-link" href="index.html#Séries">Séries</a>
+      <a class="nav-link" href="index.html#Novelas">Novelas</a>
+      <a class="nav-link" href="index.html#Anime">Anime</a>
+      <a class="nav-link" href="index.html#Android">Android</a>
+      <a class="nav-link" href="index.html#Windows">Windows</a>
+      <a class="nav-link" href="index.html#Apple">Apple</a>
+      <a class="nav-link" href="index.html#Jogos">Jogos</a>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><strong>Área do cliente</strong><p class="muted">Loja digital com liberação manual após pagamento.</p></div>
+        <div class="user-chip">
+          <div id="userAvatar" class="avatar">CL</div>
+          <span id="userEmail">cliente@email.com</span>
+          <button class="btn btn-dark" id="logoutBtn">Sair</button>
+        </div>
+      </header>
+      
+<section>
+  <div class="hero">
+    <span class="badge">Checkout manual</span>
+    <h1>Finalizar compra</h1>
+    <p class="muted">Paga por eMola/M-Pesa e envia a referência. Depois o admin confirma e libera o download.</p>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr 1fr;">
+    <div class="card">
+      <span class="badge">Produto</span>
+      <h3 id="productName">Carregando...</h3>
+      <p id="productDescription" class="muted"></p>
+      <div class="product-price" id="productPrice">0 MT</div>
+    </div>
+
+    <div class="card">
+      <span class="badge">Fluxo seguro</span>
+      <h3>Aguardar aprovação</h3>
+      <p class="muted">Depois de enviares o pedido, o admin verifica e libera os dados de pagamento para ti.</p>
+      <div class="empty-box">
+        1. Enviar pedido<br>
+        2. Admin aprova<br>
+        3. Aparecem dados eMola/M-Pesa<br>
+        4. Envia referência de pagamento<br>
+        5. Download é liberado
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px;">
+    <h3>Dados do pagamento</h3>
+    <div class="form-group">
+      <label>Cupom de desconto (opcional)</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="couponCode" type="text" placeholder="Ex: PROMO10" style="flex:1;min-width:180px;" />
+        <button class="btn btn-dark" id="applyCouponBtn" type="button">Aplicar</button>
+      </div>
+      <p class="muted" id="couponMessage" style="margin-top:8px;"></p>
+    </div>
+
+    <div class="empty-box">
+      <strong>Total a pagar:</strong> <span id="finalPrice">0 MT</span>
+    </div>
+
+    <div class="empty-box">
+      <strong>Precisas de ajuda?</strong><br>
+      <span class="muted">Fala com suporte no WhatsApp se tiveres dificuldade no pagamento.</span><br><br>
+      <button class="btn btn-dark" type="button" onclick="openSupportWhatsApp('Estou no checkout e preciso de ajuda para finalizar o pagamento.')">Falar no WhatsApp</button>
+    </div>
+
+    <button class="btn btn-primary" id="confirmOrderBtn">Enviar pedido e aguardar aprovação</button>
+  </div>
+</section>
+
+    </main>
+  </div>
+  
+<script type="module">
+import { db, requireLogin, logout, getInitials } from "./firebase-app.js";
+import { doc, getDoc, addDoc, collection, serverTimestamp, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+let currentUser = null;
+let currentProduct = null;
+let appliedCoupon = null;
+let finalPriceValue = 0;
+let productId = new URLSearchParams(window.location.search).get("productId");
+
+document.getElementById("logoutBtn").addEventListener("click", logout);
+
+async function loadProduct() {
+  if (!productId) {
+    alert("Produto inválido.");
+    window.location.href = "index.html";
+    return;
+  }
+  const snap = await getDoc(doc(db, "products", productId));
+  if (!snap.exists()) {
+    alert("Produto não encontrado.");
+    window.location.href = "index.html";
+    return;
+  }
+  currentProduct = snap.data();
+  document.getElementById("productName").textContent = currentProduct.name || "Produto";
+  document.getElementById("productDescription").textContent = currentProduct.description || "Produto digital.";
+  finalPriceValue = Number(currentProduct.price || 0);
+  document.getElementById("productPrice").textContent = `${currentProduct.price || 0} MT`;
+  document.getElementById("finalPrice").textContent = `${finalPriceValue} MT`;
+}
+
+
+document.getElementById("applyCouponBtn").addEventListener("click", async () => {
+  const code = document.getElementById("couponCode").value.trim().toUpperCase();
+  const msg = document.getElementById("couponMessage");
+
+  if (!code) {
+    msg.textContent = "Escreve o código do cupom.";
+    return;
+  }
+
+  try {
+    const qRef = query(collection(db, "coupons"), where("code", "==", code), where("status", "==", "ativo"));
+    const snap = await getDocs(qRef);
+
+    if (snap.empty) {
+      appliedCoupon = null;
+      finalPriceValue = Number(currentProduct.price || 0);
+      document.getElementById("finalPrice").textContent = `${finalPriceValue} MT`;
+      msg.textContent = "Cupom inválido ou inativo.";
+      return;
+    }
+
+    const couponDoc = snap.docs[0];
+    appliedCoupon = { id: couponDoc.id, ...couponDoc.data() };
+    const discount = Number(appliedCoupon.percent || 0);
+    const original = Number(currentProduct.price || 0);
+    finalPriceValue = Math.max(0, Math.round(original - (original * discount / 100)));
+
+    document.getElementById("finalPrice").textContent = `${finalPriceValue} MT`;
+    msg.textContent = `Cupom aplicado: ${discount}% de desconto.`;
+  } catch (error) {
+    msg.textContent = "Erro ao aplicar cupom: " + error.message;
+  }
+});
+
+document.getElementById("confirmOrderBtn").addEventListener("click", async () => {
+  try {
+    await addDoc(collection(db, "orders"), {
+      userId: currentUser.uid,
+      userEmail: currentUser.email,
+      productId,
+      productName: currentProduct.name || "Produto",
+      productCategory: currentProduct.category || "",
+      originalPrice: Number(currentProduct.price || 0),
+      productPrice: Number(finalPriceValue || currentProduct.price || 0),
+      productFileURL: currentProduct.fileURL || "",
+      couponCode: appliedCoupon?.code || "",
+      couponPercent: Number(appliedCoupon?.percent || 0),
+      paymentPhone: "",
+      paymentReference: "",
+      proofURL: "",
+      status: "aguardando_aprovacao",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    await addDoc(collection(db, "notifications"), {
+      type: "new_order",
+      title: "Novo pedido aguardando aprovação",
+      message: `${currentUser.email} quer comprar ${currentProduct.name || "Produto"}`,
+      read: false,
+      target: "admin",
+      createdAt: serverTimestamp()
+    });
+
+    alert("Pedido enviado. Aguarda aprovação do admin para receber os dados de pagamento.");
+    window.location.href = "minhas-compras.html";
+  } catch (error) {
+    alert("Erro ao criar pedido: " + error.message);
+  }
+});
+
+requireLogin(async (user, userData) => {
+  currentUser = user;
+  const email = user.email || userData?.email || "cliente@gmail.com";
+  const name = user.displayName || userData?.name || email;
+  const photo = user.photoURL || userData?.photoURL || "";
+  document.getElementById("userEmail").textContent = email;
+  const avatar = document.getElementById("userAvatar");
+  if (photo) avatar.innerHTML = `<img src="${photo}" alt="Foto de perfil">`;
+  else avatar.textContent = getInitials(name);
+  await loadProduct();
+});
+
+    window.openSupportWhatsApp = function(extra = "") {
+      const base = `Olá, preciso de suporte na Loja Digital.`;
+      const msg = encodeURIComponent(extra ? `${base}\n\n${extra}` : base);
+      window.open(`https://wa.me/258865167171?text=${msg}`, "_blank");
+    };
+
+</script>
+
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {}); }</script>
+</body>
+</html>

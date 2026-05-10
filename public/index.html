@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja Digital</title>
+  
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,Helvetica,sans-serif}
+:root{--bg:#050711;--panel:#0d1324;--panel2:#111827;--line:#22304a;--text:#f8fafc;--muted:#94a3b8;--blue:#38bdf8;--violet:#6366f1;--green:#22c55e;--red:#ef4444;--yellow:#eab308}
+body{min-height:100vh;background:radial-gradient(circle at 15% 5%,rgba(56,189,248,.15),transparent 30%),radial-gradient(circle at 85% 0,rgba(99,102,241,.18),transparent 30%),var(--bg);color:var(--text)}
+.layout{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:rgba(3,7,18,.86);backdrop-filter:blur(18px);border-right:1px solid var(--line);padding:24px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:28px;font-weight:950;margin-bottom:8px;letter-spacing:-.04em}.logo-sub{font-size:12px;color:var(--muted);margin-bottom:26px}
+.nav-title{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.12em;margin:24px 0 10px}
+.nav-link{display:block;padding:12px 14px;border-radius:14px;color:#cbd5e1;margin-bottom:8px;cursor:pointer;transition:.22s;text-decoration:none}
+.nav-link:hover,.nav-link.active{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(99,102,241,.10));color:#fff;transform:translateX(3px)}
+.main{padding:24px;overflow:hidden}
+.topbar{min-height:72px;background:rgba(11,18,32,.78);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;margin-bottom:24px}
+.muted{color:var(--muted);font-size:14px;line-height:1.6}.user-chip{display:flex;align-items:center;gap:10px;color:#e5e7eb;flex-wrap:wrap}.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;color:white;overflow:hidden;flex:0 0 auto}.avatar img{width:100%;height:100%;object-fit:cover}
+.searchbar{display:flex;gap:10px;align-items:center;flex:1;max-width:520px;background:#081020;border:1px solid var(--line);border-radius:18px;padding:10px 14px}.searchbar input{background:transparent;border:none;color:white;outline:none;width:100%;font-size:14px}
+.btn{border:none;border-radius:14px;padding:12px 16px;font-weight:850;cursor:pointer;transition:.22s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{opacity:.94;transform:translateY(-2px)}.btn-dark{background:#111827;color:#e5e7eb;border:1px solid #334155}.btn-primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 14px 35px rgba(99,102,241,.18)}.btn-success{background:#14532d;color:#bbf7d0}.btn-danger{background:#7f1d1d;color:#fecaca}
+.badge{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:#7dd3fc;font-size:12px;font-weight:850;margin-bottom:12px}.badge.hot{background:rgba(239,68,68,.14);color:#fecaca}.badge.new{background:rgba(34,197,94,.14);color:#bbf7d0}.badge.premium{background:rgba(234,179,8,.14);color:#fde68a}
+.hero-premium{position:relative;min-height:430px;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:#111827;margin-bottom:30px;display:flex;align-items:end}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,17,.96) 0%,rgba(5,7,17,.72) 42%,rgba(5,7,17,.2) 100%),var(--hero-img,linear-gradient(135deg,#111827,#1e293b));background-size:cover;background-position:center;transform:scale(1.03);filter:saturate(1.05)}
+.hero-content{position:relative;z-index:2;max-width:680px;padding:42px}.hero-content h1{font-size:52px;line-height:1.02;letter-spacing:-.055em;margin:10px 0 14px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:30px 0 14px}.section-title{font-size:24px;letter-spacing:-.03em}
+.row{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x proximity}.row::-webkit-scrollbar{height:8px}.row::-webkit-scrollbar-thumb{background:#1f2a44;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:linear-gradient(180deg,rgba(17,24,39,.98),rgba(10,16,30,.98));border:1px solid var(--line);border-radius:22px;padding:16px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-5px) scale(1.015);border-color:rgba(56,189,248,.7);box-shadow:0 22px 60px rgba(0,0,0,.35)}.card h3{font-size:19px;margin:8px 0}.card p{color:var(--muted);font-size:13px;line-height:1.5}.card-img{width:100%;height:170px;object-fit:cover;border-radius:17px;margin-bottom:13px;background:#0b1220;border:1px solid #1f2a44}.row .card{min-width:245px;scroll-snap-align:start}.card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.product-price{font-size:20px;font-weight:950;color:#7dd3fc;margin-top:10px}
+.category-pill{white-space:nowrap}.empty-box{margin-top:18px;background:#0b1220;border:1px dashed #334155;border-radius:22px;padding:24px;color:var(--muted)}.skeleton{background:linear-gradient(90deg,#111827,#1f2937,#111827);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:22px;height:250px}@keyframes sk{to{background-position:-200% 0}}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.grid{grid-template-columns:repeat(2,1fr)}.topbar{align-items:flex-start;flex-direction:column}.searchbar{max-width:100%;width:100%}.hero-content h1{font-size:38px}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero-premium{min-height:390px}.hero-content{padding:26px}.hero-content h1{font-size:32px}.row .card{min-width:82vw}}
+</style>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">Loja Digital</div>
+      <div class="logo-sub">conteúdos premium</div>
+      <div class="nav-title">Menu</div>
+      <a class="nav-link active" href="index.html">Início</a>
+      <a class="nav-link" href="minhas-compras.html">Minhas compras</a>
+      <div class="nav-title">Categorias</div>
+      <a class="nav-link" href="#Filmes">Filmes</a>
+      <a class="nav-link" href="#Séries">Séries</a>
+      <a class="nav-link" href="#Novelas">Novelas</a>
+      <a class="nav-link" href="#Anime">Anime</a>
+      <a class="nav-link" href="#Android">Android</a>
+      <a class="nav-link" href="#Windows">Windows</a>
+      <a class="nav-link" href="#Apple">Apple</a>
+      <a class="nav-link" href="#Jogos">Jogos</a>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <strong>Explorar loja</strong>
+          <p class="muted">Busca, destaques e categorias em estilo streaming.</p>
+        </div>
+        <div class="searchbar">
+          <span>🔎</span>
+          <input id="searchInput" type="text" placeholder="Pesquisar por nome, categoria ou descrição...">
+        </div>
+        <div class="user-chip">
+          <div id="userAvatar" class="avatar">CL</div>
+          <span id="userEmail">cliente@email.com</span>
+          <button class="btn btn-dark" id="logoutBtn">Sair</button>
+        </div>
+      </header>
+
+      <section id="homeSection">
+        <div id="heroPremium" class="hero-premium">
+          <div class="hero-bg" id="heroBg"></div>
+          <div class="hero-content">
+            <span class="badge premium">Destaque premium</span>
+            <h1 id="heroTitle">Conteúdos digitais para baixar com segurança</h1>
+            <p class="muted" id="heroDescription">Filmes, séries, aplicativos, jogos e muito mais numa loja moderna com pagamento manual e liberação por aprovação.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="heroDetailsBtn" href="#todos">Ver detalhes</a>
+              <a class="btn btn-dark" href="minhas-compras.html">Minhas compras</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">Categorias</h2>
+          <span class="muted">Explora por tipo de conteúdo</span>
+        </div>
+        <div class="row" id="categoriesRow"></div>
+
+        <div class="section-head">
+          <h2 class="section-title">Mais recentes</h2>
+          <button class="btn btn-dark" onclick="renderAllProducts()">Ver todos</button>
+        </div>
+        <div class="row" id="latestRow"></div>
+
+        <div class="section-head">
+          <h2 class="section-title">Mais vendidos / recomendados</h2>
+          <span class="muted">Produtos em destaque visual</span>
+        </div>
+        <div class="row" id="featuredRow"></div>
+
+        <div class="section-head" id="searchHead" style="display:none;">
+          <h2 class="section-title">Resultados da busca</h2>
+          <button class="btn btn-dark" onclick="clearSearch()">Limpar</button>
+        </div>
+        <div class="grid" id="searchGrid" style="display:none;"></div>
+        <div class="empty-box" id="emptySearch" style="display:none;">Nenhum produto encontrado.</div>
+      </section>
+
+      <section id="categorySection" style="display:none;">
+        <div class="hero-premium" style="min-height:270px;">
+          <div class="hero-bg"></div>
+          <div class="hero-content">
+            <span class="badge" id="categoryBadge">Categoria</span>
+            <h1 id="categoryTitle">Categoria</h1>
+            <p class="muted">Produtos carregados automaticamente do Firebase.</p>
+            <div class="hero-actions"><button class="btn btn-dark" onclick="showHome()">Voltar para início</button></div>
+          </div>
+        </div>
+        <div class="grid" id="productsGrid"></div>
+        <div class="empty-box" id="emptyProducts" style="display:none;">Nenhum produto cadastrado nesta categoria ainda.</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { db, requireLogin, logout, getInitials } from "./firebase-app.js";
+    import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const defaultCategories = ["Filmes","Séries","Novelas","Anime","Android","Windows","Apple","Jogos"];
+    let allProducts = [];
+    let heroItems = [];
+    let heroIndex = 0;
+    let heroTimer = null;
+
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("searchInput").addEventListener("input", () => renderSearch());
+
+    function productCard(docId, p, compact=false) {
+      const image = p.imageURL ? `<img class="card-img" src="${p.imageURL}" alt="${p.name || 'Produto'}">` : `<div class="card-img"></div>`;
+      const tag = p.status === "Oculto" ? "Oculto" : (p.badge || "Premium");
+      return `
+        <div>
+          ${image}
+          <span class="badge ${tag === "Novo" ? "new" : tag === "Hot" ? "hot" : "premium"}">${tag}</span>
+          <span class="badge">${p.category || "Produto"}</span>
+          <h3>${p.name || "Produto"}</h3>
+          <p>${compact ? (p.description || "Produto digital.").slice(0,70) : (p.description || "Produto digital.")}</p>
+          <div class="product-price">${p.price || 0} MT</div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-dark" href="product.html?id=${docId}">Ver detalhes</a>
+          <a class="btn btn-primary" href="checkout.html?productId=${docId}">Comprar</a>
+        </div>
+      `;
+    }
+
+    function renderCategories() {
+      const row = document.getElementById("categoriesRow");
+      row.innerHTML = "";
+      defaultCategories.forEach((category) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.minHeight = "140px";
+        card.onclick = () => window.openCategory(category);
+        const count = allProducts.filter(p => p.category === category).length;
+        card.innerHTML = `
+          <div>
+            <span class="badge">${["Filmes","Séries","Novelas","Anime"].includes(category) ? "Entretenimento" : "Digital"}</span>
+            <h3>${category}</h3>
+            <p>${count} produto(s) disponíveis.</p>
+          </div>
+          <div class="card-action">Abrir →</div>
+        `;
+        row.appendChild(card);
+      });
+    }
+
+    function renderRows() {
+      const latest = document.getElementById("latestRow");
+      const featured = document.getElementById("featuredRow");
+      latest.innerHTML = "";
+      featured.innerHTML = "";
+
+      allProducts.slice(-10).reverse().forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = productCard(item.id, item, true);
+        latest.appendChild(card);
+      });
+
+      const featuredList = allProducts.filter(p => p.badge || p.featured || Number(p.price || 0) > 0).slice(0,10);
+      (featuredList.length ? featuredList : allProducts.slice(0,10)).forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = productCard(item.id, item, true);
+        featured.appendChild(card);
+      });
+    }
+
+    function showHeroItem(index) {
+      if (!heroItems.length) return;
+      const p = heroItems[index % heroItems.length];
+      document.getElementById("heroTitle").textContent = p.name || "Conteúdos digitais premium";
+      document.getElementById("heroDescription").textContent = p.description || "Produto digital disponível para compra.";
+      document.getElementById("heroDetailsBtn").href = `product.html?id=${p.id}`;
+      if (p.imageURL) document.getElementById("heroBg").style.setProperty("--hero-img", `url('${p.imageURL}')`);
+    }
+
+    function renderHero() {
+      heroItems = allProducts.filter(x => x.featured);
+      if (!heroItems.length) heroItems = allProducts.slice(0, 5);
+      if (!heroItems.length) return;
+
+      heroIndex = 0;
+      showHeroItem(heroIndex);
+
+      if (heroTimer) clearInterval(heroTimer);
+      if (heroItems.length > 1) {
+        heroTimer = setInterval(() => {
+          heroIndex = (heroIndex + 1) % heroItems.length;
+          showHeroItem(heroIndex);
+        }, 4500);
+      }
+    }
+
+    window.renderAllProducts = function() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("homeSection").style.display = "none";
+      window.openCategory("Todos");
+    };
+
+    window.clearSearch = function() {
+      document.getElementById("searchInput").value = "";
+      renderSearch();
+    };
+
+    function renderSearch() {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      const head = document.getElementById("searchHead");
+      const grid = document.getElementById("searchGrid");
+      const empty = document.getElementById("emptySearch");
+
+      if (!term) {
+        head.style.display = "none";
+        grid.style.display = "none";
+        empty.style.display = "none";
+        return;
+      }
+
+      const results = allProducts.filter(p => `${p.name||""} ${p.category||""} ${p.description||""}`.toLowerCase().includes(term));
+      head.style.display = "flex";
+      grid.style.display = "grid";
+      grid.innerHTML = "";
+      empty.style.display = results.length ? "none" : "block";
+
+      results.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = productCard(p.id, p, true);
+        grid.appendChild(card);
+      });
+    }
+
+    window.showHome = function() {
+      document.getElementById("homeSection").style.display = "block";
+      document.getElementById("categorySection").style.display = "none";
+    };
+
+    window.openCategory = async function(categoryName) {
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("categorySection").style.display = "block";
+      document.getElementById("categoryBadge").textContent = categoryName;
+      document.getElementById("categoryTitle").textContent = categoryName;
+
+      const grid = document.getElementById("productsGrid");
+      const empty = document.getElementById("emptyProducts");
+      grid.innerHTML = "";
+      empty.style.display = "none";
+
+      const items = categoryName === "Todos" ? allProducts : allProducts.filter(p => p.category === categoryName);
+      if (!items.length) {
+        empty.style.display = "block";
+        return;
+      }
+
+      items.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = productCard(p.id, p);
+        grid.appendChild(card);
+      });
+    };
+
+    async function loadProducts() {
+      const qRef = query(collection(db, "products"), where("status", "==", "Publicado"));
+      const snap = await getDocs(qRef);
+      allProducts = [];
+      snap.forEach(docSnap => allProducts.push({ id: docSnap.id, ...docSnap.data() }));
+      renderHero();
+      renderCategories();
+      renderRows();
+    }
+
+    requireLogin(async (user, userData) => {
+      const email = user.email || userData?.email || "cliente@gmail.com";
+      const name = user.displayName || userData?.name || email;
+      const photo = user.photoURL || userData?.photoURL || "";
+      document.getElementById("userEmail").textContent = email;
+      const avatar = document.getElementById("userAvatar");
+      if (photo) avatar.innerHTML = `<img src="${photo}" alt="Foto de perfil">`;
+      else avatar.textContent = getInitials(name);
+
+      await loadProducts();
+      const hash = decodeURIComponent(window.location.hash.replace("#", ""));
+      if (hash) window.openCategory(hash === "todos" ? "Todos" : hash);
+    });
+  
+    window.openSupportWhatsApp = function(extra = "") {
+      const base = `Olá, preciso de suporte na Loja Digital.`;
+      const msg = encodeURIComponent(extra ? `${base}\n\n${extra}` : base);
+      window.open(`https://wa.me/258865167171?text=${msg}`, "_blank");
+    };
+
+</script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {}); }</script>
+</body>
+</html>

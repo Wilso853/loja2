@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin - Loja Digital</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    body{min-height:100vh;background:#050816;color:#f8fafc}
+    .layout{min-height:100vh;display:grid;grid-template-columns:290px 1fr}
+    .sidebar{background:#030712;border-right:1px solid #1e293b;padding:24px;position:sticky;top:0;height:100vh;overflow:auto}
+    .logo{font-size:30px;font-weight:900;margin-bottom:8px}
+    .sub-logo{color:#64748b;font-size:13px;margin-bottom:26px}
+    .nav-title{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.1em;margin:26px 0 10px}
+    .nav-link{display:block;padding:13px 15px;border-radius:14px;color:#cbd5e1;margin-bottom:8px;cursor:pointer;transition:.2s;text-decoration:none}
+    .nav-link:hover,.nav-link.active{background:#111827;color:white}
+    .main{padding:24px}
+    .topbar{min-height:76px;background:#0b1220;border:1px solid #1f2a44;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;margin-bottom:24px}
+    .muted{color:#94a3b8;font-size:14px;line-height:1.6}
+    .btn{border:none;border-radius:14px;padding:11px 15px;font-weight:800;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .btn:hover{opacity:.92;transform:translateY(-1px)}
+    .btn-dark{background:#1f2937;color:#e5e7eb;border:1px solid #334155}
+    .btn-primary{background:linear-gradient(135deg,#38bdf8,#6366f1);color:white}
+    .btn-danger{background:#7f1d1d;color:#fecaca}
+    .btn-success{background:#14532d;color:#bbf7d0}
+    .btn-whatsapp{background:#16a34a;color:white}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:24px}
+    .card{background:#111827;border:1px solid #243047;border-radius:22px;padding:22px}
+    .metric-card{position:relative;overflow:hidden}
+    .metric-card:after{content:"";position:absolute;right:-28px;top:-28px;width:110px;height:110px;border-radius:50%;background:rgba(56,189,248,.08)}
+    .card h3{font-size:30px;margin-top:10px}
+    .badge{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:#7dd3fc;font-size:12px;font-weight:800}
+    .badge.pending{background:rgba(234,179,8,.12);color:#fde68a}
+    .badge.paid{background:rgba(34,197,94,.12);color:#bbf7d0}
+    .badge.rejected,.badge.blocked{background:rgba(127,29,29,.25);color:#fecaca}
+    .section{display:none}
+    .section.active{display:block}
+    .section-title{font-size:26px;margin-bottom:18px}
+    table{width:100%;border-collapse:collapse;background:#111827;border:1px solid #243047;border-radius:18px;overflow:hidden;margin-top:18px}
+    th,td{text-align:left;padding:15px;border-bottom:1px solid #1f2937;color:#e5e7eb;vertical-align:middle}
+    th{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .form-group{margin-bottom:18px}
+    label{display:block;margin-bottom:8px;color:#cbd5e1;font-size:14px}
+    input,textarea,select{width:100%;padding:14px;border-radius:14px;border:1px solid #334155;background:#0b1220;color:white;outline:none}
+    textarea{min-height:120px;resize:vertical}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+    .chart{height:230px;display:flex;align-items:end;gap:10px;padding:18px;background:#0b1220;border:1px solid #243047;border-radius:20px;margin-top:14px}
+    .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
+    .bar{width:100%;max-width:44px;background:linear-gradient(180deg,#38bdf8,#6366f1);border-radius:12px 12px 4px 4px;min-height:6px}
+    .bar-label{font-size:11px;color:#94a3b8;text-align:center}
+    .split{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
+    .product-thumb{width:56px;height:44px;object-fit:cover;border-radius:10px;border:1px solid #334155;background:#0b1220}
+    .empty-box{background:#0b1220;border:1px dashed #334155;border-radius:18px;padding:20px;color:#94a3b8;margin-top:16px}.admin-profile{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(99,102,241,.12));border:1px solid #243047;border-radius:18px;padding:14px;margin-bottom:18px}.admin-profile strong{display:block}.admin-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:6px}.notification-pill{position:relative}.notification-pill[data-count]:after{content:attr(data-count);position:absolute;right:-8px;top:-8px;background:#ef4444;color:white;border-radius:999px;font-size:11px;padding:2px 6px}
+    @media(max-width:1100px){.layout{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.grid,.form-grid,.split{grid-template-columns:1fr}.topbar{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">Admin</div>
+      <div class="sub-logo">Loja Digital Manager</div>
+      <div class="admin-profile">
+        <span class="admin-dot"></span><span class="muted">Administrador online</span>
+        <strong id="adminName">Admin</strong>
+        <p class="muted" id="adminEmail">admin@email.com</p>
+      </div>
+
+      <div class="nav-title">Painel</div>
+      <span class="nav-link active" onclick="showSection('dashboard', this)">Dashboard</span>
+      <span class="nav-link" onclick="showSection('orders', this)">Pedidos</span>
+      <span class="nav-link" onclick="showSection('products', this)">Produtos</span>
+      <span class="nav-link" onclick="showSection('users', this)">Usuários</span>
+      <span class="nav-link" onclick="showSection('offers', this)">Ofertas</span>
+      <span class="nav-link" onclick="showSection('coupons', this)">Cupons</span>
+      <span class="nav-link notification-pill" id="notificationsNav" onclick="showSection('notifications', this)">Notificações</span>
+      <span class="nav-link" onclick="showSection('whatsapp', this)">WhatsApp</span>
+
+      <div class="nav-title">Sistema</div>
+      <span class="nav-link" onclick="window.open('https://lucifer-e83b3.web.app','_blank')">Abrir loja</span>
+      <span class="nav-link" id="logoutAdminBtn">Sair</span>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <strong>Painel administrativo</strong>
+          <p class="muted">Métricas, pedidos, produtos e aprovação manual de pagamentos.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-dark notification-pill" id="topNotificationBtn" onclick="showSection('notifications', document.getElementById('notificationsNav'))">Notificações</button>
+          <button class="btn btn-dark" onclick="refreshAll()">Atualizar dados</button>
+          <button class="btn btn-primary" onclick="window.open('https://lucifer-e83b3.web.app','_blank')">Ver loja</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="grid">
+          <div class="card metric-card"><span class="badge paid">Vendas pagas</span><h3 id="metricRevenue">0 MT</h3><p class="muted">Valor acumulado aprovado.</p></div>
+          <div class="card metric-card"><span class="badge">Pedidos</span><h3 id="metricOrders">0</h3><p class="muted">Total de pedidos.</p></div>
+          <div class="card metric-card"><span class="badge pending">Pendentes</span><h3 id="metricPending">0</h3><p class="muted">Aguardando confirmação.</p></div>
+          <div class="card metric-card"><span class="badge paid">Taxa aprovação</span><h3 id="metricApproval">0%</h3><p class="muted">Pagos sobre total.</p></div>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <h2 class="section-title">Vendas dos últimos dias</h2>
+            <p class="muted">Soma de pedidos aprovados por dia.</p>
+            <div id="salesChart" class="chart"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Top produtos</h2>
+            <div id="topProductsBox" class="empty-box">Sem dados ainda.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h2 class="section-title">Últimos pedidos</h2>
+          <table>
+            <thead><tr><th>Cliente</th><th>Produto</th><th>Valor</th><th>Status</th></tr></thead>
+            <tbody id="recentOrdersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="orders" class="section">
+        <h2 class="section-title">Pedidos</h2>
+        <div class="toolbar">
+          <select id="orderStatusFilter"><option value="todos">Todos ativos</option><option value="pendente">Pendentes</option><option value="pago">Pagos</option><option value="rejeitado">Rejeitados</option><option value="limpo">Limpos/arquivados</option></select>
+          <input id="orderSearch" type="text" placeholder="Pesquisar por email, produto, telefone ou referência">
+          <button class="btn btn-dark" onclick="renderOrders()">Filtrar</button>
+          <button class="btn btn-danger" onclick="clearDisplayedOrders()">Limpar pedidos visíveis</button>
+          <button class="btn btn-dark" onclick="showClearedOrders()">Ver limpos</button>
+        </div>
+        <table>
+          <thead><tr><th>Cliente</th><th>Produto</th><th>Valor</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </section>
+
+      <section id="products" class="section">
+        <h2 class="section-title">Cadastrar produto</h2>
+        <div class="card">
+          <div class="form-grid">
+            <div>
+              <input id="editingProductId" type="hidden">
+              <div class="form-group"><label>Nome do produto</label><input id="productName" type="text" placeholder="Ex: Filme Premium"></div>
+              <div class="form-group"><label>Categoria</label><select id="productCategory"><option>Filmes</option><option>Séries</option><option>Novelas</option><option>Anime</option><option>Android</option><option>Windows</option><option>Apple</option><option>Jogos</option></select></div>
+              <div class="form-group"><label>Preço</label><input id="productPrice" type="number" placeholder="Ex: 500"></div>
+              <div class="form-group"><label>Status</label><select id="productStatus"><option>Publicado</option><option>Oculto</option></select></div>
+              <div class="form-group"><label>Selo visual</label><select id="productBadge"><option>Premium</option><option>Novo</option><option>Hot</option><option>Promoção</option></select></div>
+              <div class="form-group"><label>Produto em destaque</label><select id="productFeatured"><option value="false">Não</option><option value="true">Sim</option></select></div>
+            </div>
+            <div>
+              <div class="form-group"><label>Descrição</label><textarea id="productDescription" placeholder="Descrição do produto"></textarea></div>
+              <div class="form-group"><label>Link da imagem principal</label><input id="productImage" type="text" placeholder="https://..."></div>
+              <div class="form-group"><label>Imagem extra 2</label><input id="productImage2" type="text" placeholder="https://..."></div>
+              <div class="form-group"><label>Imagem extra 3</label><input id="productImage3" type="text" placeholder="https://..."></div>
+              <div class="form-group"><label>Imagem extra 4</label><input id="productImage4" type="text" placeholder="https://..."></div>
+              <div class="form-group"><label>Link do arquivo digital</label><input id="productFileURL" type="text" placeholder="https://..."></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="publishProductBtn">Salvar produto</button>
+            <button class="btn btn-dark" onclick="clearProductForm()">Limpar</button>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top:26px;">Produtos cadastrados</h2>
+        <div class="toolbar">
+          <input id="productSearch" type="text" placeholder="Pesquisar produto ou categoria">
+          <button class="btn btn-dark" onclick="renderProducts()">Pesquisar</button>
+        </div>
+        <table>
+          <thead><tr><th>Imagem</th><th>Produto</th><th>Categoria</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </section>
+
+      <section id="users" class="section">
+        <h2 class="section-title">Usuários cadastrados</h2>
+        <table>
+          <thead><tr><th>Nome</th><th>Email</th><th>Função</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </section>
+
+      <section id="offers" class="section">
+        <h2 class="section-title">Ofertas</h2>
+        <div class="card">
+          <div class="form-group"><label>Título da oferta</label><input id="offerTitle" type="text" placeholder="Ex: Promoção Filmes"></div>
+          <div class="form-group"><label>Mensagem</label><textarea id="offerMessage" placeholder="Mensagem da oferta"></textarea></div>
+          <button class="btn btn-primary" id="publishOfferBtn">Publicar oferta</button>
+        </div>
+      </section>
+
+
+      <section id="coupons" class="section">
+        <h2 class="section-title">Cupons de desconto</h2>
+        <div class="card">
+          <div class="form-grid">
+            <div>
+              <div class="form-group"><label>Código do cupom</label><input id="couponCode" type="text" placeholder="Ex: PROMO10"></div>
+              <div class="form-group"><label>Desconto (%)</label><input id="couponPercent" type="number" placeholder="Ex: 10"></div>
+            </div>
+            <div>
+              <div class="form-group"><label>Status</label><select id="couponStatus"><option>ativo</option><option>inativo</option></select></div>
+              <div class="form-group"><label>Observação</label><input id="couponNote" type="text" placeholder="Ex: promoção de lançamento"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="saveCouponBtn">Salvar cupom</button>
+        </div>
+        <table>
+          <thead><tr><th>Código</th><th>Desconto</th><th>Status</th><th>Observação</th><th>Ações</th></tr></thead>
+          <tbody id="couponsTableBody"></tbody>
+        </table>
+      </section>
+
+      <section id="notifications" class="section">
+        <h2 class="section-title">Notificações e alertas</h2>
+        <div class="grid">
+          <div class="card"><span class="badge pending">Pendentes</span><h3 id="notifyPending">0</h3><p class="muted">Pedidos aguardando ação.</p></div>
+          <div class="card"><span class="badge paid">Pagos hoje</span><h3 id="notifyPaidToday">0</h3><p class="muted">Pagamentos aprovados hoje.</p></div>
+          <div class="card"><span class="badge">Produtos</span><h3 id="notifyProducts">0</h3><p class="muted">Produtos publicados.</p></div>
+          <div class="card"><span class="badge rejected">Rejeitados</span><h3 id="notifyRejected">0</h3><p class="muted">Pedidos rejeitados.</p></div>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h2 class="section-title">Alertas recentes</h2>
+          <div id="alertsBox" class="empty-box">Sem alertas ainda.</div>
+        </div>
+      </section>
+
+      <section id="whatsapp" class="section">
+        <h2 class="section-title">WhatsApp</h2>
+        <div class="card">
+          <div class="form-group"><label>Número</label><input id="waNumber" type="text" placeholder="Ex: 879418430"></div>
+          <div class="form-group"><label>Mensagem</label><textarea id="waMessage">Olá, temos novidades na Loja Digital.</textarea></div>
+          <button class="btn btn-primary" id="sendWhatsAppBtn">Enviar mensagem</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { auth, db, logout } from "./firebase-app.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    let users = [];
+    let products = [];
+    let orders = [];
+    let coupons = [];
+    let notifications = [];
+    let currentAdmin = null;
+    let unsubOrders = null;
+    let unsubNotifications = null;
+
+    window.showSection = function(sectionId, element) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
+      if (element) element.classList.add("active");
+    };
+
+    window.refreshAll = async function() {
+      await loadAll();
+      listenRealtimeAdmin();
+      alert("Dados atualizados.");
+    };
+
+    document.getElementById("logoutAdminBtn").addEventListener("click", logout);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      const userSnap = await getDoc(doc(db, "users", user.uid));
+      if (!userSnap.exists() || userSnap.data().role !== "admin") {
+        alert("Sem permissão de administrador.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      currentAdmin = user;
+      const adminData = userSnap.data();
+      document.getElementById("adminName").textContent = adminData.name || user.displayName || "Administrador";
+      document.getElementById("adminEmail").textContent = user.email || adminData.email || "";
+      await loadAll();
+    });
+
+    async function loadAll() {
+      await Promise.all([loadUsers(), loadProducts(), loadOrders(), loadCoupons(), loadNotifications()]);
+      renderDashboard();
+    }
+
+    async function loadUsers() {
+      const snap = await getDocs(collection(db, "users"));
+      users = [];
+      snap.forEach(d => users.push({ id: d.id, ...d.data() }));
+      renderUsers();
+    }
+
+    async function loadProducts() {
+      const snap = await getDocs(collection(db, "products"));
+      products = [];
+      snap.forEach(d => products.push({ id: d.id, ...d.data() }));
+      renderProducts();
+    }
+
+    async function loadOrders() {
+      const snap = await getDocs(collection(db, "orders"));
+      orders = [];
+      snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
+      renderOrders();
+    }
+
+
+    async function loadCoupons() {
+      const snap = await getDocs(collection(db, "coupons"));
+      coupons = [];
+      snap.forEach(d => coupons.push({ id: d.id, ...d.data() }));
+      renderCoupons();
+    }
+
+
+    async function loadNotifications() {
+      const snap = await getDocs(collection(db, "notifications"));
+      notifications = [];
+      snap.forEach(d => notifications.push({ id: d.id, ...d.data() }));
+      renderNotificationCount();
+    }
+
+    function renderNotificationCount() {
+      const unread = notifications.filter(n => n.read !== true).length;
+      const nav = document.getElementById("notificationsNav");
+      const top = document.getElementById("topNotificationBtn");
+      if (nav) {
+        if (unread) nav.setAttribute("data-count", unread);
+        else nav.removeAttribute("data-count");
+      }
+      if (top) {
+        if (unread) top.setAttribute("data-count", unread);
+        else top.removeAttribute("data-count");
+      }
+    }
+
+    function renderCoupons() {
+      const tbody = document.getElementById("couponsTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      coupons.forEach(c => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${c.code || ""}</strong></td>
+          <td>${c.percent || 0}%</td>
+          <td><span class="badge ${c.status === "ativo" ? "paid" : "rejected"}">${c.status || "ativo"}</span></td>
+          <td>${c.note || ""}</td>
+          <td><button class="btn btn-danger" data-action="deleteCoupon" data-id="${c.id}">Remover</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function money(v){ return `${Number(v || 0).toLocaleString("pt-MZ")} MT`; }
+
+    function statusBadge(status) {
+      const s = status || "pendente";
+      const cls = s === "pago" ? "paid" : s === "rejeitado" ? "rejected" : "pending";
+      const label =
+        s === "aguardando_aprovacao" ? "aguardando aprovação" :
+        s === "aprovado_para_pagamento" ? "aprovado para pagamento" :
+        s;
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+
+    function listenRealtimeAdmin() {
+      if (unsubOrders) unsubOrders();
+      if (unsubNotifications) unsubNotifications();
+
+      unsubOrders = onSnapshot(collection(db, "orders"), (snap) => {
+        orders = [];
+        snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
+        renderOrders();
+        renderDashboard();
+      });
+
+      unsubNotifications = onSnapshot(collection(db, "notifications"), (snap) => {
+        notifications = [];
+        snap.forEach(d => notifications.push({ id: d.id, ...d.data() }));
+        renderNotificationCount();
+        renderDashboard();
+      });
+    }
+
+    function renderDashboard() {
+      const totalOrders = orders.length;
+      const paid = orders.filter(o => o.status === "pago");
+      const pending = orders.filter(o => (o.status || "pendente") === "pendente");
+      const rejected = orders.filter(o => o.status === "rejeitado");
+      const revenue = paid.reduce((sum, o) => sum + Number(o.productPrice || 0), 0);
+      const approval = totalOrders ? Math.round((paid.length / totalOrders) * 100) : 0;
+
+      document.getElementById("metricRevenue").textContent = money(revenue);
+      document.getElementById("metricOrders").textContent = totalOrders;
+      document.getElementById("metricPending").textContent = pending.length;
+      document.getElementById("metricApproval").textContent = `${approval}%`;
+
+      renderSalesChart(paid);
+      renderTopProducts(paid);
+      renderRecentOrders();
+      renderNotifications();
+    }
+
+    function orderDateKey(order) {
+      const d = order.approvedAt?.toDate ? order.approvedAt.toDate() : order.createdAt?.toDate ? order.createdAt.toDate() : new Date();
+      return d.toLocaleDateString("pt-PT", { day:"2-digit", month:"2-digit" });
+    }
+
+    function renderSalesChart(paidOrders) {
+      const chart = document.getElementById("salesChart");
+      chart.innerHTML = "";
+      const map = {};
+      paidOrders.forEach(o => {
+        const key = orderDateKey(o);
+        map[key] = (map[key] || 0) + Number(o.productPrice || 0);
+      });
+      const entries = Object.entries(map).slice(-7);
+      if (!entries.length) {
+        chart.innerHTML = `<div class="muted">Ainda sem vendas aprovadas.</div>`;
+        return;
+      }
+      const max = Math.max(...entries.map(e => e[1]), 1);
+      entries.forEach(([day, value]) => {
+        const h = Math.max(8, Math.round((value / max) * 170));
+        const div = document.createElement("div");
+        div.className = "bar-wrap";
+        div.innerHTML = `<div class="bar" title="${money(value)}" style="height:${h}px"></div><div class="bar-label">${day}<br>${money(value)}</div>`;
+        chart.appendChild(div);
+      });
+    }
+
+    function renderTopProducts(paidOrders) {
+      const box = document.getElementById("topProductsBox");
+      const map = {};
+      paidOrders.forEach(o => {
+        const name = o.productName || "Produto";
+        map[name] = (map[name] || 0) + 1;
+      });
+      const top = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,5);
+      if (!top.length) {
+        box.innerHTML = "Sem dados ainda.";
+        return;
+      }
+      box.innerHTML = top.map(([name,count]) => `<div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span>${name}</span><strong>${count} venda(s)</strong></div>`).join("");
+    }
+
+    function renderRecentOrders() {
+      const tbody = document.getElementById("recentOrdersBody");
+      tbody.innerHTML = "";
+      orders.slice(-6).reverse().forEach(o => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${o.userEmail || ""}</td><td>${o.productName || ""}</td><td>${money(o.productPrice)}</td><td>${statusBadge(o.status)}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+
+    function renderNotifications() {
+      const pending = orders.filter(o => (o.status || "pendente") === "pendente" && o.cleared !== true);
+      const rejected = orders.filter(o => o.status === "rejeitado" && o.cleared !== true);
+      const today = new Date().toLocaleDateString("pt-PT");
+      const paidToday = orders.filter(o => {
+        if (o.status !== "pago") return false;
+        const d = o.approvedAt?.toDate ? o.approvedAt.toDate() : null;
+        return d && d.toLocaleDateString("pt-PT") === today;
+      });
+
+      const np = document.getElementById("notifyPending");
+      const npt = document.getElementById("notifyPaidToday");
+      const nprod = document.getElementById("notifyProducts");
+      const nr = document.getElementById("notifyRejected");
+      if (np) np.textContent = pending.length;
+      if (npt) npt.textContent = paidToday.length;
+      if (nprod) nprod.textContent = products.filter(p => p.status === "Publicado").length;
+      if (nr) nr.textContent = rejected.length;
+
+      const alerts = document.getElementById("alertsBox");
+      if (!alerts) return;
+
+      const list = [];
+
+      notifications
+        .filter(n => n.target === "admin" || !n.target)
+        .slice(-8)
+        .reverse()
+        .forEach(n => list.push(`${n.read ? "⚪" : "🔔"} ${n.title || "Notificação"} — ${n.message || ""}`));
+
+      pending.slice(-5).reverse().forEach(o => list.push(`🟡 Pedido pendente: ${o.productName || "Produto"} — ${o.userEmail || ""}`));
+      paidToday.slice(-3).reverse().forEach(o => list.push(`✅ Pagamento aprovado hoje: ${o.productName || "Produto"}`));
+
+      alerts.innerHTML = list.length
+        ? list.map(item => `<div style="padding:10px 0;border-bottom:1px solid #1f2937;">${item}</div>`).join("") + `<div style="margin-top:14px;"><button class="btn btn-dark" onclick="markNotificationsRead()">Marcar notificações como lidas</button></div>`
+        : "Sem alertas ainda.";
+    }
+
+    window.markNotificationsRead = async function() {
+      const unread = notifications.filter(n => n.read !== true);
+      for (const n of unread) {
+        await updateDoc(doc(db, "notifications", n.id), { read: true, readAt: serverTimestamp() });
+      }
+      await loadNotifications();
+      renderDashboard();
+      alert("Notificações marcadas como lidas.");
+    };
+
+    function renderUsers() {
+      const tbody = document.getElementById("usersTableBody");
+      tbody.innerHTML = "";
+      users
+        .sort((a,b) => (b.role === "admin") - (a.role === "admin"))
+        .forEach(user => {
+          const blocked = user.blocked === true;
+          const isAdmin = user.role === "admin";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${isAdmin ? "👑 " : ""}${user.name || "Sem nome"}</td>
+            <td>${user.email || ""}</td>
+            <td><span class="badge ${isAdmin ? "premium" : ""}">${user.role || "client"}</span></td>
+            <td><span class="badge ${blocked ? "blocked" : "paid"}">${blocked ? "Bloqueado" : "Ativo"}</span></td>
+            <td><div class="actions">
+              ${isAdmin ? `<span class="muted">Administrador principal</span>` : `
+                <button class="btn btn-dark" data-action="blockUser" data-id="${user.id}">Bloquear</button>
+                <button class="btn btn-success" data-action="unblockUser" data-id="${user.id}">Desbloquear</button>
+              `}
+            </div></td>`;
+          tbody.appendChild(tr);
+        });
+    }
+
+    window.renderProducts = function() {
+      const search = document.getElementById("productSearch")?.value?.toLowerCase() || "";
+      const tbody = document.getElementById("productsTableBody");
+      tbody.innerHTML = "";
+
+      products
+        .filter(p => !search || (p.name||"").toLowerCase().includes(search) || (p.category||"").toLowerCase().includes(search))
+        .forEach(product => {
+          const tr = document.createElement("tr");
+          const thumb = product.imageURL ? `<img class="product-thumb" src="${product.imageURL}" alt="">` : `<div class="product-thumb"></div>`;
+          tr.innerHTML = `
+            <td>${thumb}</td>
+            <td>${product.name || ""}</td>
+            <td>${product.category || ""}</td>
+            <td>${money(product.price)}</td>
+            <td><span class="badge">${product.status || "Publicado"}</span></td>
+            <td><div class="actions">
+              <button class="btn btn-dark" data-action="editProduct" data-id="${product.id}">Editar</button>
+              <button class="btn btn-danger" data-action="deleteProduct" data-id="${product.id}">Remover</button>
+            </div></td>`;
+          tbody.appendChild(tr);
+        });
+    };
+
+    window.renderOrders = function() {
+      const statusFilter = document.getElementById("orderStatusFilter")?.value || "todos";
+      const search = document.getElementById("orderSearch")?.value?.toLowerCase() || "";
+      const tbody = document.getElementById("ordersTableBody");
+      tbody.innerHTML = "";
+
+      orders
+        .filter(o => statusFilter === "limpo" ? o.cleared === true : o.cleared !== true)
+        .filter(o => statusFilter === "todos" || statusFilter === "limpo" || (o.status || "pendente") === statusFilter)
+        .filter(o => {
+          const blob = `${o.userEmail||""} ${o.productName||""} ${o.paymentPhone||""} ${o.paymentReference||""}`.toLowerCase();
+          return !search || blob.includes(search);
+        })
+        .forEach(order => {
+          const proof = order.proofURL ? `<a class="btn btn-dark" href="${order.proofURL}" target="_blank" rel="noopener">Comprovativo</a>` : `<span class="muted">Sem link</span>`;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${order.userEmail || ""}</td>
+            <td>${order.productName || ""}</td>
+            <td>${money(order.productPrice)}</td>
+            <td><div class="muted">Tel: ${order.paymentPhone || "-"}</div><div class="muted">Ref: ${order.paymentReference || "-"}</div><div style="margin-top:8px;">${proof}</div></td>
+            <td>${statusBadge(order.status)}</td>
+            <td><div class="actions">
+              ${order.status === "aguardando_aprovacao" ? `<button class="btn btn-success" data-action="approveToPay" data-id="${order.id}">Aprovar para pagar</button>` : ""}
+              ${order.status === "pendente" ? `<button class="btn btn-success" data-action="approveOrder" data-id="${order.id}">Confirmar pagamento</button>` : ""}
+              <button class="btn btn-danger" data-action="rejectOrder" data-id="${order.id}">Rejeitar</button>
+              <button class="btn btn-dark" data-action="clearOrder" data-id="${order.id}">Clear</button>
+              <button class="btn btn-whatsapp" onclick="openAdminSupportWhatsApp('${order.userEmail || ""}', '${order.productName || ""}', '${order.paymentReference || ""}', '${order.paymentPhone || ""}')">WhatsApp</button>
+            </div></td>`;
+          tbody.appendChild(tr);
+        });
+    };
+
+    window.clearDisplayedOrders = async function() {
+      const statusFilter = document.getElementById("orderStatusFilter")?.value || "todos";
+      const search = document.getElementById("orderSearch")?.value?.toLowerCase() || "";
+
+      const visible = orders
+        .filter(o => o.cleared !== true)
+        .filter(o => statusFilter === "todos" || (o.status || "pendente") === statusFilter)
+        .filter(o => {
+          const blob = `${o.userEmail||""} ${o.productName||""} ${o.paymentPhone||""} ${o.paymentReference||""}`.toLowerCase();
+          return !search || blob.includes(search);
+        });
+
+      if (!visible.length) {
+        alert("Não há pedidos visíveis para limpar.");
+        return;
+      }
+
+      if (!confirm(`Limpar/arquivar ${visible.length} pedido(s) visível(is)?`)) return;
+
+      for (const order of visible) {
+        await updateDoc(doc(db, "orders", order.id), {
+          cleared: true,
+          clearedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      }
+
+      await loadOrders();
+      renderDashboard();
+      alert("Pedidos limpos/arquivados.");
+    };
+
+    window.showClearedOrders = function() {
+      document.getElementById("orderStatusFilter").value = "limpo";
+      renderOrders();
+    };
+
+    window.clearProductForm = function() {
+      document.getElementById("editingProductId").value = "";
+      document.getElementById("productName").value = "";
+      document.getElementById("productPrice").value = "";
+      document.getElementById("productDescription").value = "";
+      document.getElementById("productImage").value = "";
+      document.getElementById("productImage2").value = "";
+      document.getElementById("productImage3").value = "";
+      document.getElementById("productImage4").value = "";
+      document.getElementById("productFileURL").value = "";
+      document.getElementById("productStatus").value = "Publicado";
+      document.getElementById("productBadge").value = "Premium";
+      document.getElementById("productFeatured").value = "false";
+    };
+
+    window.openAdminSupportWhatsApp = function(email, product, ref, phone) {
+      const msg = encodeURIComponent(`Olá, estou a falar sobre o teu pedido na Loja Digital.\n\nProduto: ${product}\nEmail: ${email}\nReferência: ${ref}\nTelefone usado no pagamento: ${phone}`);
+      window.open(`https://wa.me/258865167171?text=${msg}`, "_blank");
+    };
+
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+
+      if (action === "blockUser") {
+        await updateDoc(doc(db, "users", id), { blocked: true });
+        await loadUsers();
+        alert("Usuário bloqueado.");
+      }
+
+      if (action === "unblockUser") {
+        await updateDoc(doc(db, "users", id), { blocked: false });
+        await loadUsers();
+        alert("Usuário desbloqueado.");
+      }
+
+      if (action === "editProduct") {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById("editingProductId").value = id;
+        document.getElementById("productName").value = p.name || "";
+        document.getElementById("productCategory").value = p.category || "Filmes";
+        document.getElementById("productPrice").value = p.price || "";
+        document.getElementById("productDescription").value = p.description || "";
+        document.getElementById("productImage").value = p.imageURL || "";
+        document.getElementById("productImage2").value = p.image2URL || "";
+        document.getElementById("productImage3").value = p.image3URL || "";
+        document.getElementById("productImage4").value = p.image4URL || "";
+        document.getElementById("productFileURL").value = p.fileURL || "";
+        document.getElementById("productStatus").value = p.status || "Publicado";
+        document.getElementById("productBadge").value = p.badge || "Premium";
+        document.getElementById("productFeatured").value = p.featured ? "true" : "false";
+        showSection("products", document.querySelector("[onclick*=products]"));
+      }
+
+      if (action === "deleteProduct") {
+        if (!confirm("Remover produto?")) return;
+        await deleteDoc(doc(db, "products", id));
+        await loadProducts();
+        renderDashboard();
+        alert("Produto removido.");
+      }
+
+      if (action === "approveToPay") {
+        if (!confirm("Aprovar este pedido para o cliente receber os dados de pagamento?")) return;
+        await updateDoc(doc(db, "orders", id), {
+          status: "aprovado_para_pagamento",
+          approvedToPayAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        const order = orders.find(o => o.id === id);
+        if (order) {
+          await addDoc(collection(db, "notifications"), {
+            type: "order_approved_to_pay",
+            title: "Pedido aprovado",
+            message: `O teu pedido ${order.productName || "Produto"} foi aprovado. Já podes fazer o pagamento.`,
+            userId: order.userId || "",
+            target: "client",
+            read: false,
+            createdAt: serverTimestamp()
+          });
+        }
+        alert("Pedido aprovado para pagamento.");
+      }
+
+      if (action === "approveOrder") {
+        if (!confirm("Confirmas que recebeste este pagamento e queres liberar o download?")) return;
+        await updateDoc(doc(db, "orders", id), { status:"pago", approvedAt:serverTimestamp(), updatedAt:serverTimestamp() });
+        const approvedOrder = orders.find(o => o.id === id);
+        if (approvedOrder) {
+          await addDoc(collection(db, "notifications"), {
+            type: "order_approved",
+            title: "Pagamento aprovado",
+            message: `O pedido ${approvedOrder.productName || "Produto"} foi aprovado.`,
+            userId: approvedOrder.userId || "",
+            target: "client",
+            read: false,
+            createdAt: serverTimestamp()
+          });
+        }
+        await loadOrders();
+        await loadNotifications();
+        renderDashboard();
+        alert("Pagamento aprovado. Download liberado.");
+      }
+
+      if (action === "rejectOrder") {
+        if (!confirm("Desejas rejeitar este pagamento?")) return;
+        await updateDoc(doc(db, "orders", id), { status:"rejeitado", rejectedAt:serverTimestamp(), updatedAt:serverTimestamp() });
+        const rejectedOrder = orders.find(o => o.id === id);
+        if (rejectedOrder) {
+          await addDoc(collection(db, "notifications"), {
+            type: "order_rejected",
+            title: "Pagamento rejeitado",
+            message: `O pedido ${rejectedOrder.productName || "Produto"} foi rejeitado.`,
+            userId: rejectedOrder.userId || "",
+            target: "client",
+            read: false,
+            createdAt: serverTimestamp()
+          });
+        }
+        await loadOrders();
+        await loadNotifications();
+        renderDashboard();
+        alert("Pagamento rejeitado.");
+      }
+
+      if (action === "clearOrder") {
+        if (!confirm("Limpar/arquivar este pedido da lista principal?")) return;
+        await updateDoc(doc(db, "orders", id), {
+          cleared: true,
+          clearedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        await loadOrders();
+        renderDashboard();
+        alert("Pedido limpo/arquivado.");
+      }
+
+      if (action === "deleteCoupon") {
+        if (!confirm("Remover cupom?")) return;
+        await deleteDoc(doc(db, "coupons", id));
+        await loadCoupons();
+        alert("Cupom removido.");
+      }
+    });
+
+    document.getElementById("publishProductBtn").addEventListener("click", async () => {
+      const id = document.getElementById("editingProductId").value;
+      const payload = {
+        name: document.getElementById("productName").value.trim(),
+        category: document.getElementById("productCategory").value,
+        price: Number(document.getElementById("productPrice").value.trim() || 0),
+        description: document.getElementById("productDescription").value.trim(),
+        imageURL: document.getElementById("productImage").value.trim(),
+        image2URL: document.getElementById("productImage2").value.trim(),
+        image3URL: document.getElementById("productImage3").value.trim(),
+        image4URL: document.getElementById("productImage4").value.trim(),
+        fileURL: document.getElementById("productFileURL").value.trim(),
+        status: document.getElementById("productStatus").value,
+        badge: document.getElementById("productBadge").value,
+        featured: document.getElementById("productFeatured").value === "true",
+        updatedAt: serverTimestamp()
+      };
+
+      if (!payload.name || !payload.price) {
+        alert("Preenche nome e preço.");
+        return;
+      }
+
+      try {
+        if (id) {
+          await updateDoc(doc(db, "products", id), payload);
+          alert("Produto atualizado.");
+        } else {
+          await addDoc(collection(db, "products"), { ...payload, createdAt: serverTimestamp() });
+          alert("Produto publicado.");
+        }
+        clearProductForm();
+        await loadProducts();
+        renderDashboard();
+      } catch (error) {
+        alert("Erro ao salvar produto: " + error.message);
+      }
+    });
+
+    document.getElementById("publishOfferBtn").addEventListener("click", async () => {
+      const title = document.getElementById("offerTitle").value.trim();
+      const message = document.getElementById("offerMessage").value.trim();
+      if (!title || !message) {
+        alert("Preenche título e mensagem.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "offers"), { title, message, active:true, createdAt:serverTimestamp() });
+        alert("Oferta publicada.");
+        document.getElementById("offerTitle").value = "";
+        document.getElementById("offerMessage").value = "";
+      } catch (error) {
+        alert("Erro ao publicar oferta: " + error.message);
+      }
+    });
+
+
+    document.getElementById("saveCouponBtn").addEventListener("click", async () => {
+      const code = document.getElementById("couponCode").value.trim().toUpperCase();
+      const percent = Number(document.getElementById("couponPercent").value.trim() || 0);
+      const status = document.getElementById("couponStatus").value;
+      const note = document.getElementById("couponNote").value.trim();
+
+      if (!code || !percent) {
+        alert("Preenche código e percentagem do cupom.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "coupons"), {
+          code,
+          percent,
+          status,
+          note,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("couponCode").value = "";
+        document.getElementById("couponPercent").value = "";
+        document.getElementById("couponNote").value = "";
+        await loadCoupons();
+        alert("Cupom salvo.");
+      } catch (error) {
+        alert("Erro ao salvar cupom: " + error.message);
+      }
+    });
+
+    document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
+      const number = document.getElementById("waNumber").value.trim();
+      const message = encodeURIComponent(document.getElementById("waMessage").value.trim());
+      if (!number) {
+        alert("Coloca um número.");
+        return;
+      }
+      window.open(`https://wa.me/258${number}?text=${message}`, "_blank");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Produto - Loja Digital</title>
+  <style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;background:#070b16;color:#f8fafc}.layout{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:#080d19;border-right:1px solid #1f2a44;padding:24px;position:sticky;top:0;height:100vh}
+.logo{font-size:28px;font-weight:900;margin-bottom:28px}.nav-title{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px}.nav-link{display:block;padding:12px 14px;border-radius:14px;color:#cbd5e1;margin-bottom:8px;cursor:pointer;transition:.2s;text-decoration:none}
+.nav-link:hover,.nav-link.active{background:#111827;color:#fff}.main{padding:24px}.topbar{min-height:72px;background:#0b1220;border:1px solid #1f2a44;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;margin-bottom:24px}
+.muted{color:#94a3b8;font-size:14px;line-height:1.6}.user-chip{display:flex;align-items:center;gap:10px;color:#e5e7eb;flex-wrap:wrap}.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;color:white;overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover}.btn{border:none;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{opacity:.92;transform:translateY(-1px)}.btn-dark{background:#1f2937;color:#e5e7eb;border:1px solid #334155}.btn-primary{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff}.btn-success{background:#14532d;color:#bbf7d0}.btn-danger{background:#7f1d1d;color:#fecaca}
+.hero{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(99,102,241,.14)),#111827;border:1px solid #243047;border-radius:26px;padding:32px;margin-bottom:24px}.hero h1{font-size:34px;margin-bottom:10px}.badge{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(56,189,248,.12);color:#7dd3fc;font-size:12px;font-weight:800;margin-bottom:12px}.section-title{font-size:24px;margin:28px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:#111827;border:1px solid #243047;border-radius:22px;padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.card:hover{transform:translateY(-2px);border-color:#38bdf8}.card h3{font-size:20px;margin-bottom:8px}.card p{color:#94a3b8;font-size:14px;line-height:1.5}.card-action{margin-top:18px;color:#38bdf8;font-weight:800;font-size:14px}.empty-box{margin-top:24px;background:#0b1220;border:1px dashed #334155;border-radius:22px;padding:24px;color:#94a3b8}.product-price{font-size:20px;font-weight:900;color:#38bdf8;margin-top:12px}
+.form-group{margin-bottom:18px}label{display:block;margin-bottom:8px;color:#cbd5e1;font-size:14px}input,textarea,select{width:100%;padding:14px;border-radius:14px;border:1px solid #334155;background:#0b1220;color:white;outline:none}textarea{min-height:110px;resize:vertical}table{width:100%;border-collapse:collapse;background:#111827;border:1px solid #243047;border-radius:18px;overflow:hidden;margin-top:18px}th,td{text-align:left;padding:16px;border-bottom:1px solid #1f2937;color:#e5e7eb;vertical-align:middle}th{color:#94a3b8;font-size:13px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+  <style>
+    .product-hero {
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .product-cover {
+      min-height:360px;
+      border-radius:28px;
+      border:1px solid #243047;
+      background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(99,102,241,.15)),#111827;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .product-cover img {
+      width:100%;
+      height:100%;
+      min-height:360px;
+      object-fit:cover;
+      display:block;
+    }
+    .product-info {
+      background:#111827;
+      border:1px solid #243047;
+      border-radius:28px;
+      padding:28px;
+    }
+    .product-title {
+      font-size:38px;
+      line-height:1.1;
+      margin:12px 0;
+    }
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+    .gallery-item {
+      height:86px;
+      border-radius:16px;
+      background:#111827;
+      border:1px solid #243047;
+      overflow:hidden;
+      cursor:pointer;
+    }
+    .gallery-item img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .detail-box {
+      margin-top:24px;
+      background:#0b1220;
+      border:1px solid #243047;
+      border-radius:22px;
+      padding:22px;
+    }
+    .related-grid {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:18px;
+      margin-top:18px;
+    }
+    @media(max-width:900px){
+      .product-hero,.related-grid{grid-template-columns:1fr}
+      .product-title{font-size:30px}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">Loja Digital</div>
+      <div class="nav-title">Menu</div>
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="minhas-compras.html">Minhas compras</a>
+      <div class="nav-title">Categorias</div>
+      <a class="nav-link" href="index.html#Filmes">Filmes</a>
+      <a class="nav-link" href="index.html#Séries">Séries</a>
+      <a class="nav-link" href="index.html#Novelas">Novelas</a>
+      <a class="nav-link" href="index.html#Anime">Anime</a>
+      <a class="nav-link" href="index.html#Android">Android</a>
+      <a class="nav-link" href="index.html#Windows">Windows</a>
+      <a class="nav-link" href="index.html#Apple">Apple</a>
+      <a class="nav-link" href="index.html#Jogos">Jogos</a>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <strong>Detalhes do produto</strong>
+          <p class="muted">Confere a descrição antes de comprar.</p>
+        </div>
+        <div class="user-chip">
+          <div id="userAvatar" class="avatar">CL</div>
+          <span id="userEmail">cliente@email.com</span>
+          <button class="btn btn-dark" id="logoutBtn">Sair</button>
+        </div>
+      </header>
+
+      <section id="productSection">
+        <div class="product-hero">
+          <div>
+            <div class="product-cover" id="mainImageBox">
+              <span class="muted">Sem imagem</span>
+            </div>
+            <div class="gallery" id="galleryBox"></div>
+          </div>
+
+          <div class="product-info">
+            <span class="badge" id="productCategory">Produto</span>
+            <h1 class="product-title" id="productName">Carregando...</h1>
+            <p class="muted" id="productShortDescription">Produto digital.</p>
+            <div class="product-price" id="productPrice">0 MT</div>
+
+            <div class="actions" style="margin-top:24px;">
+              <a class="btn btn-primary" id="buyButton" href="#">Comprar agora</a>
+              <a class="btn btn-dark" href="index.html">Voltar à loja</a>
+            </div>
+
+            <div class="detail-box">
+              <strong>Como funciona?</strong>
+              <p class="muted" style="margin-top:8px;">
+                Após a compra, faz o pagamento manual e envia a referência. Quando o admin aprovar, o download aparece em Minhas compras.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <h2 class="section-title" style="margin-top:0;">Descrição completa</h2>
+          <p class="muted" id="productDescription">Carregando descrição...</p>
+        </div>
+
+        <h2 class="section-title">Produtos relacionados</h2>
+        <div class="related-grid" id="relatedProducts"></div>
+        <div class="empty-box" id="emptyRelated" style="display:none;">Sem produtos relacionados.</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { db, requireLogin, logout, getInitials } from "./firebase-app.js";
+    import {
+      doc,
+      getDoc,
+      collection,
+      getDocs,
+      query,
+      where
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const productId = new URLSearchParams(window.location.search).get("id");
+    let currentProduct = null;
+
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+
+    function setMainImage(url, alt) {
+      const box = document.getElementById("mainImageBox");
+      if (!url) {
+        box.innerHTML = `<span class="muted">Sem imagem</span>`;
+        return;
+      }
+      box.innerHTML = `<img src="${url}" alt="${alt || 'Produto'}">`;
+    }
+
+    function getGalleryImages(product) {
+      const images = [];
+      if (product.imageURL) images.push(product.imageURL);
+      if (product.image2URL) images.push(product.image2URL);
+      if (product.image3URL) images.push(product.image3URL);
+      if (product.image4URL) images.push(product.image4URL);
+      return [...new Set(images.filter(Boolean))];
+    }
+
+    function renderGallery(images) {
+      const gallery = document.getElementById("galleryBox");
+      gallery.innerHTML = "";
+      images.forEach(url => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+        item.innerHTML = `<img src="${url}" alt="Imagem do produto">`;
+        item.onclick = () => setMainImage(url, currentProduct?.name);
+        gallery.appendChild(item);
+      });
+    }
+
+    async function loadProduct() {
+      if (!productId) {
+        alert("Produto inválido.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      const snap = await getDoc(doc(db, "products", productId));
+      if (!snap.exists()) {
+        alert("Produto não encontrado.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      currentProduct = snap.data();
+
+      document.getElementById("productCategory").textContent = currentProduct.category || "Produto";
+      document.getElementById("productName").textContent = currentProduct.name || "Produto";
+      document.getElementById("productShortDescription").textContent = currentProduct.description || "Produto digital.";
+      document.getElementById("productDescription").textContent = currentProduct.description || "Sem descrição.";
+      document.getElementById("productPrice").textContent = `${currentProduct.price || 0} MT`;
+      document.getElementById("buyButton").href = `checkout.html?productId=${productId}`;
+
+      const images = getGalleryImages(currentProduct);
+      setMainImage(images[0], currentProduct.name);
+      renderGallery(images);
+
+      await loadRelated();
+    }
+
+    async function loadRelated() {
+      const related = document.getElementById("relatedProducts");
+      const empty = document.getElementById("emptyRelated");
+      related.innerHTML = "";
+      empty.style.display = "none";
+
+      const category = currentProduct.category || "";
+      if (!category) {
+        empty.style.display = "block";
+        return;
+      }
+
+      const qRef = query(collection(db, "products"), where("status", "==", "Publicado"), where("category", "==", category));
+      const snap = await getDocs(qRef);
+      let count = 0;
+
+      snap.forEach(docSnap => {
+        if (docSnap.id === productId || count >= 4) return;
+        const p = docSnap.data();
+        count++;
+
+        const image = p.imageURL ? `<img src="${p.imageURL}" alt="${p.name || 'Produto'}" style="width:100%;height:140px;object-fit:cover;border-radius:16px;margin-bottom:14px;">` : "";
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            ${image}
+            <span class="badge">${p.category || "Produto"}</span>
+            <h3>${p.name || "Produto"}</h3>
+            <p>${p.description || "Produto digital."}</p>
+            <div class="product-price">${p.price || 0} MT</div>
+          </div>
+          <a class="btn btn-dark" style="margin-top:18px;" href="product.html?id=${docSnap.id}">Ver detalhes</a>
+        `;
+        related.appendChild(card);
+      });
+
+      if (!count) empty.style.display = "block";
+    }
+
+    requireLogin(async (user, userData) => {
+      const email = user.email || userData?.email || "cliente@gmail.com";
+      const name = user.displayName || userData?.name || email;
+      const photo = user.photoURL || userData?.photoURL || "";
+      document.getElementById("userEmail").textContent = email;
+      const avatar = document.getElementById("userAvatar");
+      if (photo) avatar.innerHTML = `<img src="${photo}" alt="Foto de perfil">`;
+      else avatar.textContent = getInitials(name);
+
+      await loadProduct();
+    });
+  
+    window.openSupportWhatsApp = function(extra = "") {
+      const base = `Olá, preciso de suporte na Loja Digital.`;
+      const msg = encodeURIComponent(extra ? `${base}\n\n${extra}` : base);
+      window.open(`https://wa.me/258865167171?text=${msg}`, "_blank");
+    };
+
+</script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {}); }</script>
+</body>
+</html>
